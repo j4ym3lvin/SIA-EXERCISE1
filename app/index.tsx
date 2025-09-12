@@ -2,74 +2,109 @@ import React, { useState } from "react";
 import { Text, View, TextInput, TouchableOpacity, StyleSheet, Alert } from "react-native";
 
 export default function Index() {
-const [name, setName] = useState("");
-const [age, setAge] = useState("");
-const [address, setAddress] = useState("");
+const [lastName, setlastName] = useState("");
+const [firstName, setfirstName] = useState("");
+const [section, setsection] = useState("");
+const [status, setstatus] = useState(``);
+const [message, setMessage] = useState(``);
+const [locallastName, setLocalLastName] = useState('');
+const [localfirstName, setLocalFirstName] = useState('');
+const [localsection, setLocalSection] = useState('');
+const [localstatus, setLocalStatus] = useState('');
+const [localmessage, setLocalmessage] = useState('');
+
+
+
 
 const clearForm = () => {
-  setName("");
-  setAge("");
-  setAddress("");
+  setlastName("");
+  setfirstName("");
+  setsection("");
 };
 
-const handleSubmit = () => {
-  console.log("Name:", name);
-  console.log("Age:", age);
-  console.log("Address:", address);
-  Alert.alert("Submitted", `Name: ${name}\nAge: ${age}\nAddress: ${address}`);
-  clearForm(); // Clear inputs after submission
+const handlePresent = async () => {
+  setMessage('Submitting Present Attendance');
+  setLocalLastName (lastName);
+  setLocalFirstName (firstName);
+  setLocalSection (section);
+  setLocalStatus ("Present");
+
+  clearForm(); 
+  try{
+
+  }
+  catch(error){
+
+  }
 };
 
-const handleCancel = () => {
-  clearForm(); // Clear inputs on cancel
+const handleLate = () => {
+  setMessage('Submitting Absent Attendance');
+  setLocalLastName (lastName);
+  setLocalFirstName (firstName);
+  setLocalSection (section);
+  setLocalStatus ("Absent");
+  
+  clearForm();
+  try{
+
+  }
+  catch(error){
+    
+  }
+
 };
   return (
     <View style={styles.main}>
       <View style={styles.cont1}>
         <View style={styles.flex}>
-          <Text style={styles.label}>Name:</Text>
+          <Text style={styles.label}>Last Name:</Text>
           <TextInput
-            placeholder="Enter name"
+            placeholder="Enter Last Name"
             style={styles.input}
-            value={name}
-            onChangeText={setName}
+            value={lastName}
+            onChangeText={setlastName}
           />
         </View>
 
         <View style={styles.flex}>
-          <Text style={styles.label}>Age:</Text>
+          <Text style={styles.label}>First Name:</Text>
           <TextInput
-            placeholder="Enter age"
+            placeholder="Enter First Name"
             style={styles.input}
-            value={age}
-            onChangeText={setAge}
+            value={firstName}
+            onChangeText={setfirstName}
             keyboardType="numeric"
           />
         </View>
 
         <View style={styles.flex}>
-          <Text style={styles.label}>Address:</Text>
+          <Text style={styles.label}>Section:</Text>
           <TextInput
-            placeholder="Enter address"
+            placeholder="Enter Section"
             style={styles.input}
-            value={address}
-            onChangeText={setAddress}
+            value={section}
+            onChangeText={setsection}
           />
         </View>
 
+        <text>`Last Name: ${locallastName} First Name ${localfirstName} from Section: ${localsection} is ${localstatus}`</text>
+
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <TouchableOpacity style={styles.submit} onPress={handleSubmit}>
-            <Text style={{ color: "white" }}>Submit</Text>
+          <TouchableOpacity style={styles.Present} onPress={handlePresent}>
+            <Text style={{ color: "white" }}>Present</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.cancel} onPress={handleCancel}>
-            <Text style={{ color: "white" }}>Cancel</Text>
+          <TouchableOpacity style={styles.Late} onPress={handleLate}>
+            <Text style={{ color: "white" }}>Late</Text>
           </TouchableOpacity>
         </View>
       </View>
     </View>
   );
 }
+
+
 
 const styles = StyleSheet.create({
   main: {
@@ -106,7 +141,7 @@ const styles = StyleSheet.create({
     padding: 10,
   },
 
-  submit: {
+  Present: {
     backgroundColor: "#4CAF50",
     padding: 10,
     borderRadius: 5,
@@ -114,7 +149,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
 
-  cancel: {
+  Late: {
     backgroundColor: "#f44336",
     padding: 10,
     borderRadius: 5,
