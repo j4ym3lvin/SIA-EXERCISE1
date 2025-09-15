@@ -1,59 +1,47 @@
 import React, { useState } from "react";
-import { Text, View, TextInput, TouchableOpacity, StyleSheet, Alert } from "react-native";
+import {
+  Text,
+  View,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+} from "react-native";
 
 export default function Index() {
-const [lastName, setlastName] = useState("");
-const [firstName, setfirstName] = useState("");
-const [section, setsection] = useState("");
-const [status, setstatus] = useState(``);
-const [message, setMessage] = useState(``);
-const [locallastName, setLocalLastName] = useState('');
-const [localfirstName, setLocalFirstName] = useState('');
-const [localsection, setLocalSection] = useState('');
-const [localstatus, setLocalStatus] = useState('');
-const [localmessage, setLocalmessage] = useState('');
+  const [lastName, setLastName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [section, setSection] = useState("");
+  const [message, setMessage] = useState("");
 
+  const [localLastName, setLocalLastName] = useState("");
+  const [localFirstName, setLocalFirstName] = useState("");
+  const [localSection, setLocalSection] = useState("");
+  const [localStatus, setLocalStatus] = useState("");
 
+  const clearForm = () => {
+    setLastName("");
+    setFirstName("");
+    setSection("");
+  };
 
+  const handlePresent = () => {
+    setMessage("Submitting Present Attendance");
+    setLocalLastName(lastName);
+    setLocalFirstName(firstName);
+    setLocalSection(section);
+    setLocalStatus("Present");
+    clearForm();
+  };
 
-const clearForm = () => {
-  setlastName("");
-  setfirstName("");
-  setsection("");
-};
+  const handleAbsent = () => {
+    setMessage("Submitting Absent Attendance");
+    setLocalLastName(lastName);
+    setLocalFirstName(firstName);
+    setLocalSection(section);
+    setLocalStatus("Absent");
+    clearForm();
+  };
 
-const handlePresent = async () => {
-  setMessage('Submitting Present Attendance');
-  setLocalLastName (lastName);
-  setLocalFirstName (firstName);
-  setLocalSection (section);
-  setLocalStatus ("Present");
-
-  clearForm(); 
-  try{
-
-  }
-  catch(error){
-
-  }
-};
-
-const handleLate = () => {
-  setMessage('Submitting Absent Attendance');
-  setLocalLastName (lastName);
-  setLocalFirstName (firstName);
-  setLocalSection (section);
-  setLocalStatus ("Absent");
-  
-  clearForm();
-  try{
-
-  }
-  catch(error){
-    
-  }
-
-};
   return (
     <View style={styles.main}>
       <View style={styles.cont1}>
@@ -63,7 +51,7 @@ const handleLate = () => {
             placeholder="Enter Last Name"
             style={styles.input}
             value={lastName}
-            onChangeText={setlastName}
+            onChangeText={setLastName}
           />
         </View>
 
@@ -73,8 +61,7 @@ const handleLate = () => {
             placeholder="Enter First Name"
             style={styles.input}
             value={firstName}
-            onChangeText={setfirstName}
-            keyboardType="numeric"
+            onChangeText={setFirstName}
           />
         </View>
 
@@ -84,27 +71,39 @@ const handleLate = () => {
             placeholder="Enter Section"
             style={styles.input}
             value={section}
-            onChangeText={setsection}
+            onChangeText={setSection}
           />
         </View>
 
-        <text>`Last Name: ${locallastName} First Name ${localfirstName} from Section: ${localsection} is ${localstatus}`</text>
+        {/* ✅ Show message if set */}
+        {message !== "" && (
+          <Text style={{ marginVertical: 10, color: "#555" }}>{message}</Text>
+        )}
+
+        {/* ✅ Show submitted info */}
+        {localLastName !== "" &&
+          localFirstName !== "" &&
+          localSection !== "" &&
+          localStatus !== "" && (
+            <Text style={{ marginBottom: 10, fontWeight: "bold" }}>
+              Last Name: {localLastName}, First Name: {localFirstName} from
+              Section: {localSection} is {localStatus}
+            </Text>
+          )}
 
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <TouchableOpacity style={styles.Present} onPress={handlePresent}>
             <Text style={{ color: "white" }}>Present</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.Late} onPress={handleLate}>
-            <Text style={{ color: "white" }}>Late</Text>
+          <TouchableOpacity style={styles.Absent} onPress={handleAbsent}>
+            <Text style={{ color: "white" }}>Absent</Text>
           </TouchableOpacity>
         </View>
       </View>
     </View>
   );
 }
-
-
 
 const styles = StyleSheet.create({
   main: {
@@ -113,7 +112,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     backgroundColor: "#f0f0f0",
   },
-
   cont1: {
     width: "80%",
     padding: 20,
@@ -121,18 +119,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     elevation: 5,
   },
-
   flex: {
     flexDirection: "row",
     alignItems: "center",
     marginBottom: 10,
   },
-
   label: {
     width: 70,
     fontWeight: "bold",
   },
-
   input: {
     flex: 1,
     borderWidth: 1,
@@ -140,7 +135,6 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     padding: 10,
   },
-
   Present: {
     backgroundColor: "#4CAF50",
     padding: 10,
@@ -148,8 +142,7 @@ const styles = StyleSheet.create({
     width: "48%",
     alignItems: "center",
   },
-
-  Late: {
+  Absent: {
     backgroundColor: "#f44336",
     padding: 10,
     borderRadius: 5,
