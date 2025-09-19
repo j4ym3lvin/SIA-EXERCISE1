@@ -1,102 +1,150 @@
+
 import React, { useState } from "react";
-import {
-  Text,
-  View,
-  TextInput,
-  TouchableOpacity,
-  StyleSheet,
-} from "react-native";
+import { StyleSheet, Text, TextInput, TouchableOpacity, View } from "react-native";
+
+const SERVER_URL = "https://bsit-4b-classmanagement-server.vercel.app/users"
+
 
 export default function Index() {
-  const [lastName, setLastName] = useState("");
-  const [firstName, setFirstName] = useState("");
-  const [section, setSection] = useState("");
-  const [message, setMessage] = useState("");
 
-  const [localLastName, setLocalLastName] = useState("");
-  const [localFirstName, setLocalFirstName] = useState("");
-  const [localSection, setLocalSection] = useState("");
-  const [localStatus, setLocalStatus] = useState("");
+  const [lastName, setlastName] = useState(``);
+  const [firstName, setfirstName] = useState(``);
+  const [section, setSection] = useState(``);
+  const [status, setStatus] = useState(``);
+  const [message, setMessage] = useState(``);
+  const[locallastName, setlocallastName] = useState(``);
+  const[localfirstName, setlocalfirstName] = useState(``);
+  const[localsection, setlocalsection] = useState(``);
+  const[localstatus, setlocalstatus] = useState(``);
+  const[localmessage, setlocalMessage] = useState(``);
 
-  const clearForm = () => {
-    setLastName("");
-    setFirstName("");
-    setSection("");
-  };
-
-  const handlePresent = () => {
+  const handlePresent = async()=> {
     setMessage("Submitting Present Attendance");
-    setLocalLastName(lastName);
-    setLocalFirstName(firstName);
-    setLocalSection(section);
-    setLocalStatus("Present");
-    clearForm();
+    setlocallastName(lastName);
+    setlocalfirstName(firstName);
+    setlocalsection(section);
+    setlocalstatus("Present")
+
+    try{
+      const response = await fetch(SERVER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type" : "application/json",
+      },
+      body: JSON.stringify({
+        lastName : lastName,
+        firstName : firstName,
+        section : section,
+        status : "Present",
+      }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Network response not ok")
+      }
+
+      const result = await response.json();
+      setMessage("Attendance Submitted Successfully");
+      setfirstName("");
+      setlastName("");
+      setSection("");
+    }
+    catch(error){
+      console.error("Failed to submit Attendance", error);
+
+    }
+
   };
 
-  const handleAbsent = () => {
+  const handleAbsent = async()=> {
     setMessage("Submitting Absent Attendance");
-    setLocalLastName(lastName);
-    setLocalFirstName(firstName);
-    setLocalSection(section);
-    setLocalStatus("Absent");
-    clearForm();
+    setlocallastName(lastName);
+    setlocalfirstName(firstName);
+    setlocalsection(section);
+    setlocalstatus("Absent");
+    try{
+      const response = await fetch(SERVER_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type" : "application/json",
+      },
+      body: JSON.stringify({
+        lastName : lastName,
+        firstName : firstName,
+        section : section,
+        status : "Absent",
+      }),
+      });
+
+      if (!response.ok) {
+        throw new Error("Network response not ok")
+      }
+
+      const result = await response.json();
+      setMessage("Attendance Submitted Successfully");
+      setfirstName("");
+      setlastName("");
+      setSection("");
+
+    }
+    catch(error){
+      console.error("Failed to submit Attendance", error);
+
+    }
+
+    
   };
 
   return (
-    <View style={styles.main}>
-      <View style={styles.cont1}>
+    <View
+      style={styles.main}
+    >
+      <View
+        style={styles.cont1}
+      >
         <View style={styles.flex}>
-          <Text style={styles.label}>Last Name:</Text>
+          <Text style={styles.label}>LastName:</Text>
           <TextInput
-            placeholder="Enter Last Name"
-            style={styles.input}
             value={lastName}
-            onChangeText={setLastName}
+            onChangeText={setlastName}
+            placeholder="Enter your lastname here"
+            style={styles.input}
           />
         </View>
 
         <View style={styles.flex}>
-          <Text style={styles.label}>First Name:</Text>
+          <Text style={styles.label}>FirstName:</Text>
           <TextInput
-            placeholder="Enter First Name"
-            style={styles.input}
             value={firstName}
-            onChangeText={setFirstName}
+            onChangeText={setfirstName}
+            placeholder="Enter your first name here"
+            style={styles.input}
           />
         </View>
 
         <View style={styles.flex}>
           <Text style={styles.label}>Section:</Text>
           <TextInput
-            placeholder="Enter Section"
-            style={styles.input}
             value={section}
             onChangeText={setSection}
+            placeholder="Enter your section here"
+            style={styles.input}
           />
         </View>
+        <Text>{
+          `Lastname: ${locallastName}, Firstname: ${localfirstName}, section: ${localsection} is status:${localstatus} `}</Text>
 
-        {/* ✅ Show message if set */}
-        {message !== "" && (
-          <Text style={{ marginVertical: 10, color: "#555" }}>{message}</Text>
-        )}
-
-        {/* ✅ Show submitted info */}
-        {localLastName !== "" &&
-          localFirstName !== "" &&
-          localSection !== "" &&
-          localStatus !== "" && (
-            <Text style={{ marginBottom: 10, fontWeight: "bold" }}>
-              Last Name: {localLastName}, First Name: {localFirstName} from
-              Section: {localSection} is {localStatus}
-            </Text>
-          )}
 
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-          <TouchableOpacity style={styles.Present} onPress={handlePresent}>
+          <TouchableOpacity onPress={handlePresent}
+            style={styles.submit}
+          >
             <Text style={{ color: "white" }}>Present</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={styles.Absent} onPress={handleAbsent}>
+          <TouchableOpacity onPress={handleAbsent}
+            style={styles.cancel}
+          >
             <Text style={{ color: "white" }}>Absent</Text>
           </TouchableOpacity>
         </View>
@@ -110,43 +158,49 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#f0f0f0",
+    backgroundColor: "#FAF7F3",
   },
+  
   cont1: {
-    width: "80%",
+    width: "50%",
     padding: 20,
-    backgroundColor: "white",
+    backgroundColor: "#ffffffff",
     borderRadius: 10,
     elevation: 5,
   },
+
   flex: {
     flexDirection: "row",
-    alignItems: "center",
-    marginBottom: 10,
   },
+
   label: {
-    width: 70,
-    fontWeight: "bold",
+    alignContent: "center",
+    paddingRight: 10,
   },
+
   input: {
-    flex: 1,
+    width: "90%",
     borderWidth: 1,
     borderColor: "#ccc",
     borderRadius: 5,
     padding: 10,
+    marginBottom: 10,
   },
-  Present: {
-    backgroundColor: "#4CAF50",
+
+  submit: {
+    backgroundColor: "#f12708ff",
     padding: 10,
     borderRadius: 5,
     width: "48%",
     alignItems: "center",
   },
-  Absent: {
-    backgroundColor: "#f44336",
+
+  cancel: {
+    backgroundColor: "#0627e0ff",
     padding: 10,
     borderRadius: 5,
     width: "48%",
     alignItems: "center",
-  },
-});
+  }
+
+})

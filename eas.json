@@ -7,21 +7,20 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "channel": "development",
-      "android ": {"buildType":"apk"}
+      "android": {"buildType":"apk"}
     },
-    "preview": {
-      "android ": {"buildType":"apk"},
-      "distribution": "internal",
-      "channel": "preview"
-    },
+
     "preview2":{
       "android":{
         "gradleCommand": ":app:assembleRelease"}
     },
+
+    "preview": {
+      "distribution": "internal"
+    },
+
     "production": {
-      "autoIncrement": true,
-      "channel": "production "
+      "autoIncrement": true
     }
   },
   "submit": {
